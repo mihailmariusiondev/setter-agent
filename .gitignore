@@ -1,0 +1,11 @@
+.venv/
+.venv-workers/
+python_modules/
+.wrangler/
+.dev.vars*
+__pycache__/
+.pytest_cache/
+pylock.toml
+# the deployment's own config (profile text, canned texts): injected at deploy, never committed
+src/config.json
+.env*

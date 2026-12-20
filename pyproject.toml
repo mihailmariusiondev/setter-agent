@@ -1,0 +1,23 @@
+[project]
+name = "setter-agent"
+version = "0.1.0"
+description = "A Cloudflare Python Worker that answers questions about a person from a profile text, qualifies the lead one question per turn, and hands off."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = ["fastapi", "pydantic", "langgraph"]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+    "pytest",
+    "httpx",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

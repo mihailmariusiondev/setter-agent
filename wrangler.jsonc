@@ -1,0 +1,11 @@
+{
+  // Private by construction: no route and no workers.dev URL, so only a service binding of another Worker can reach it.
+  "name": "setter-agent",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-11-05",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": false,
+  "preview_urls": false,
+  // config.json (the deployment's profile text and canned replies) travels in the bundle as a data module
+  "rules": [{ "type": "Data", "globs": ["**/*.json"], "fallthrough": true }]
+}

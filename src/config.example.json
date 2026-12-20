@@ -1,0 +1,31 @@
+{
+  "name": "Ada Example",
+  "profile": {
+    "en": "# Ada Example\n\nBackend engineer\n\n- Remote, anywhere in Europe\n- Available from March\n\n## Experience\n\n### Acme Corp (2021-2025)\n\n- Built the billing API in Python and FastAPI.\n- Ran the on-call rota for a team of five.\n\n### Globex (2018-2021)\n\n- Moved a monolith to services on AWS.\n\n## Contact\n\nada@example.com\n"
+  },
+  "language": { "en": "English" },
+  "rules": { "en": ["Call her current work \"freelance\" as the page does."] },
+  "canned": {
+    "en": {
+      "unknown": "That isn't on her website. Ask her at ada@example.com.",
+      "salary": "Ada discusses pay herself, directly.",
+      "off": "I only answer questions about Ada's professional profile.",
+      "handoff": "I've passed everything to Ada. She will contact you soon.",
+      "handoff_no_contact": "I've passed everything to Ada. Write to her at ada@example.com and she will answer.",
+      "static": "I can't read her website right now. In short, Ada is a backend engineer. For anything else, write to ada@example.com."
+    }
+  },
+  "questions": {
+    "en": {
+      "company": "Which company are you writing from?",
+      "role": "What role are you hiring for?",
+      "work_mode": "Is the role remote?",
+      "location": "Which city would it be, and how many office days?",
+      "timeline": "When would you like someone to start?",
+      "contact": "Could you leave your email or LinkedIn so Ada can write to you?"
+    }
+  },
+  "ask": ["company", "role", "work_mode", "location", "timeline", "contact"],
+  "question_ok": "",
+  "guards": [{ "drop": "\\bAda (founded|invented)\\b" }]
+}
