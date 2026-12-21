@@ -9,3 +9,4 @@ pylock.toml
 # the deployment's own config (profile text, canned texts): injected at deploy, never committed
 src/config.json
 .env*
+src/index.json

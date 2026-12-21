@@ -6,6 +6,6 @@
   "compatibility_flags": ["python_workers"],
   "workers_dev": false,
   "preview_urls": false,
-  // config.json (the deployment's profile text and canned replies) travels in the bundle as a data module
+  // config.json and index.json (the deployment's profile text, canned replies and retrieval index) travel in the bundle as data modules
   "rules": [{ "type": "Data", "globs": ["**/*.json"], "fallthrough": true }]
 }

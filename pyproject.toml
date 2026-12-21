@@ -1,11 +1,13 @@
 [project]
 name = "setter-agent"
 version = "0.1.0"
-description = "A Cloudflare Python Worker that answers questions about a person from a profile text, qualifies the lead one question per turn, and hands off."
+description = "A Cloudflare Python Worker that answers questions about a person from a profile text, with retrieval (RAG) over the profile and a full-profile fallback."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
-dependencies = ["fastapi", "pydantic", "langgraph"]
+# langgraph and langchain-core are pinned to what pywrangler resolves for the Pyodide platform (pylock.toml), so `uv run pytest` runs on the deployed versions.
+# Newer langgraph needs packages with no Pyodide wheel. Bump both together, run `uv run pywrangler sync`, and compare pylock.toml (tests/test_lock.py does).
+dependencies = ["fastapi", "pydantic", "langgraph==0.4.3", "langchain-core==0.3.86"]
 
 [dependency-groups]
 dev = [
@@ -15,9 +17,16 @@ dev = [
     "httpx",
     "pytest-asyncio>=1.5.0",
 ]
+# offline index build and eval only: never part of the Worker bundle (`uv sync --group index`)
+index = ["llama-index-core"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "scripts"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+
+[tool.uv]
+default-groups = ["dev", "index"]  # tests also cover scripts/build_index.py
+# transitive versions pywrangler resolves for Pyodide (pylock.toml); newer ones have no Pyodide wheel or differ from it
+constraint-dependencies = ["langgraph-checkpoint==2.0.21", "langgraph-prebuilt==0.2.3", "langsmith==0.16.10", "orjson==3.11.8", "pyyaml==6.0.3", "xxhash==3.6.0", "zstandard==0.25.0"]

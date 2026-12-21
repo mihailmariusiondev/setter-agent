@@ -2,7 +2,9 @@
 from workers import asgi
 
 import config
+import index
 import llm
 from app import create_app
 
-Default = asgi.entrypoint(create_app(config.load(), llm.answer))
+cfg = config.load()
+Default = asgi.entrypoint(create_app(cfg, index.load(config.index_path(), cfg), llm.embed, llm.answer))
