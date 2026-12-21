@@ -1,4 +1,4 @@
-# setter-agent
+# cv-agent
 
 A Cloudflare **Python Worker** that answers questions about a person from their profile page, with **retrieval (RAG)**: it finds the page sections closest to the question and answers from those. FastAPI serves it, LangGraph runs each turn, langchain-core builds the prompt, Pydantic validates requests and config, and the index is built offline with LlamaIndex.
 
@@ -100,7 +100,7 @@ uv run python scripts/eval.py questions.json --mode full --out full.json
 uv run pywrangler deploy
 ```
 
-The Worker has no route and no `workers.dev` URL: reach it from another Worker with a service binding (`{"binding": "AGENT", "service": "setter-agent"}`, then `env.AGENT.fetch("https://agent/chat", ...)`). Secrets: `wrangler secret put GEMINI_API_KEY` (numbered extras `_2`, `_3`, ...) and `GROQ_API_KEY_2`, `_3`, ... The query embedding and the answer both use the Gemini keys.
+The Worker has no route and no `workers.dev` URL: reach it from another Worker with a service binding (`{"binding": "AGENT", "service": "cv-agent"}`, then `env.AGENT.fetch("https://agent/chat", ...)`). Secrets: `wrangler secret put GEMINI_API_KEY` (numbered extras `_2`, `_3`, ...) and `GROQ_API_KEY_2`, `_3`, ... The query embedding and the answer both use the Gemini keys.
 
 Worker limits: 10 ms CPU per request on the Free plan (30 s default on Paid; waiting on `fetch` does not count) and 1 s startup. Python Workers run on Pyodide; LangSmith is not installable there, so tracing is off.
 

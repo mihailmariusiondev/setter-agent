@@ -31,7 +31,7 @@ class ChatOut(BaseModel):
 
 def create_app(cfg: Config, index: Index, embed, answer) -> FastAPI:
     compiled = graph.build(cfg, index, embed, answer)
-    app = FastAPI(title="setter-agent")
+    app = FastAPI(title="cv-agent")
 
     @app.post("/chat", response_model=ChatOut)
     async def chat(body: ChatIn, request: Request):

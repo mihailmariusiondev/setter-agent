@@ -1,5 +1,5 @@
 [project]
-name = "setter-agent"
+name = "cv-agent"
 version = "0.1.0"
 description = "A Cloudflare Python Worker that answers questions about a person from a profile text, with retrieval (RAG) over the profile and a full-profile fallback."
 readme = "README.md"

@@ -2288,7 +2288,7 @@ wheels = [
 ]
 
 [[package]]
-name = "setter-agent"
+name = "cv-agent"
 version = "0.1.0"
 source = { virtual = "." }
 default-groups = ["dev", "index"]
