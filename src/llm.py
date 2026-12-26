@@ -48,7 +48,8 @@ async def call(key: str, url: str, headers: dict, body: dict) -> dict:
         if status != 503:
             break
     # 429: the provider's Retry-After (max 1 h) or 60 s; 401/403: the key is refused, so 1 h instead of one more failure per message
-    cool = min(float(h.get("retry-after") or 60), 3600) if status == 429 else 3600 if status in (401, 403) else 0
+    wait = h.get("retry-after") or ""  # it may also be a date
+    cool = min(float(wait) if wait.isdecimal() else 60, 3600) if status == 429 else 3600 if status in (401, 403) else 0
     if cool:
         COOL[key] = time.time() + cool
     if status != 200:

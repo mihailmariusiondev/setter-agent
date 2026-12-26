@@ -46,7 +46,7 @@ async def post(url, headers, body):
 
 async def main(a):
     llm.post = post
-    env = types.SimpleNamespace(**dict(l.split("=", 1) for l in Path(a.dev_vars).read_text().splitlines() if "=" in l))
+    env = types.SimpleNamespace(**dict((k.strip(), v.strip().strip("\"'")) for k, v in (l.split("=", 1) for l in Path(a.dev_vars).read_text().splitlines() if "=" in l)))
     cfg = config.load().model_copy(update={"min_score": -2.0 if a.mode == "rag" else 2.0, **({"pin": a.pin.split(",")} if a.pin else {})})
     idx = index.load(config.index_path(), cfg)
     compiled = graph.build(cfg, idx, llm.embed, llm.answer)
@@ -56,9 +56,11 @@ async def main(a):
     for q in qs:
         for _ in range(3):  # a free key can be rate limited or in a 503 storm: ask again after a pause
             r = await graph.run(compiled, env, q["lang"], q["q"], [])
-            if r["ok"]:
+            if r["ok"] and (a.mode == "full" or r["mode"] == "rag"):  # a failed embedding answers from the whole profile
                 break
             await asyncio.sleep(8)
+        else:
+            print(f"\n{q['id']}: no {a.mode} answer, its row holds a {r['mode']} one")
         ranked = [{"id": h["id"], "score": round(h["score"], 3)} for h in r["hits"]]
         answers[q["id"]] = {"text": r["answer"], "model": r["model"], "mode": r["mode"], "sources": r["sources"], "top_score": ranked[0]["score"] if ranked else None, "ranked": ranked}
         want = set(q.get("proof", [])) & known

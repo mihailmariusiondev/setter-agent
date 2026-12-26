@@ -232,6 +232,9 @@ async def test_503_earns_one_retry_and_429_cools_the_key(net):
     assert await llm.answer(CFG, env(GEMINI_API_KEY="k429"), "en", [], "q", "Website", "t") is None
     assert [k for h, k, b, u in net] == ["k429"]  # the second message does not call the cooled key
     assert llm.COOL["k429"] > 0
+    net.routes = {"generativelanguage.googleapis.com": lambda n: (429, {"retry-after": "Wed, 21 Oct 2026 07:28:00 GMT"}, {})}
+    assert await llm.answer(CFG, env(GEMINI_API_KEY="kdate"), "en", [], "q", "Website", "t") is None
+    assert llm.COOL["kdate"] > 0
 
 
 async def test_an_empty_answer_moves_to_the_next_key(net):
